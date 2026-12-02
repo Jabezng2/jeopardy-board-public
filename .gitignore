@@ -1,0 +1,21 @@
+# Vercel
+.vercel
+
+# macOS
+.DS_Store
+
+# Node / Next.js
+node_modules
+.next
+out
+build
+next-env.d.ts
+
+# env
+.env*
+
+# misc
+*.tsbuildinfo
+
+# Keep the example env file
+!.env.example

@@ -1,0 +1,440 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-nunito);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-lilita);
+  --font-display: var(--font-mountains);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Direct Christmas-palette tokens for arbitrary Tailwind utilities
+     (bg-board-bg-2, border-line, text-gold, etc.) alongside the shadcn
+     semantic tokens above. */
+  --color-board-bg: var(--board-bg);
+  --color-board-bg-2: var(--board-bg-2);
+  --color-tile-bg: var(--tile-bg);
+  --color-tile-bg-hover: var(--tile-bg-hover);
+  --color-tile-done: var(--tile-done);
+  --color-tile-bg-deep: var(--tile-bg-deep);
+  --color-tile-header-end: var(--tile-header-end);
+  --color-tile-ink: var(--tile-ink);
+  --color-tile-text: var(--tile-text);
+  --color-raised: var(--raised);
+  --color-raised-hover: var(--raised-hover);
+  --color-tile-done-border: var(--tile-done-border);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted-ink: var(--muted-ink);
+  --color-line: var(--line);
+  --color-cranberry: var(--cranberry);
+  --color-cranberry-soft: var(--cranberry-soft);
+  --color-ok: var(--ok);
+}
+
+/* Nachos Christmas palette — deep pine green + cranberry red + warm
+   gold, mapped onto shadcn's semantic tokens so every shadcn
+   component (Button, Card, Badge, Dialog, Input) picks this up
+   automatically. This app has one committed dark aesthetic (no
+   light/dark toggle), so these live directly on :root. */
+:root {
+  --board-bg: #0a1f15;
+  --board-bg-2: #12301f;
+  --tile-bg: #163d27;
+  --tile-bg-hover: #1d5233;
+  --tile-done: #0a1f15;
+  --tile-done-border: #1e3e2a;
+  --gold: #f3c14a;
+  --gold-soft: #e8b23a;
+  --ink: #fbf4e4;
+  --ink-soft: #cfe3d1;
+  --muted-ink: #71977c;
+  --line: #234d33;
+  --cranberry: #c0343a;
+  --cranberry-soft: #d85a52;
+  --ok: #4ede8c;
+
+  /* Board tiles are themed separately from the page, so light themes
+     can keep bold, saturated tiles on a pale background. */
+  --tile-bg-deep: #081a10;
+  --tile-header-end: var(--board-bg-2); /* category header gradient end */
+  --tile-ink: var(--gold); /* dollar values on tiles */
+  --tile-text: var(--ink); /* category names on tile headers */
+  /* Small controls, avatar circles and hover surfaces. */
+  --raised: var(--tile-bg);
+  --raised-hover: var(--tile-bg-hover);
+  --flash-ink: #fff;
+  --bg-glow-1: rgba(243, 193, 74, 0.13);
+  --bg-glow-2: rgba(192, 52, 58, 0.22);
+  --bg-dot: rgba(255, 255, 255, 0.4);
+  --topbar-fade: rgba(10, 30, 19, 0.85);
+
+  --background: var(--board-bg);
+  --foreground: var(--ink);
+  --card: var(--board-bg-2);
+  --card-foreground: var(--ink);
+  --popover: var(--board-bg-2);
+  --popover-foreground: var(--ink);
+  --primary: var(--gold);
+  --primary-foreground: #1a1200;
+  --secondary: var(--raised);
+  --secondary-foreground: var(--ink);
+  --muted: var(--board-bg-2);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--raised-hover);
+  --accent-foreground: var(--ink);
+  --destructive: var(--cranberry);
+  --border: var(--line);
+  --input: var(--board-bg-2);
+  --ring: var(--gold);
+  --radius: 0.625rem;
+  --chart-1: var(--gold);
+  --chart-2: var(--cranberry);
+  --chart-3: var(--ok);
+  --chart-4: var(--ink-soft);
+  --chart-5: var(--muted-ink);
+  --sidebar: var(--board-bg-2);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: #1a1200;
+  --sidebar-accent: var(--raised-hover);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--gold);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    overflow-x: hidden;
+    /* next/font's CSS variables are only defined where its `.variable`
+       class lives — on <body> in layout.tsx — so the font-family rule
+       has to live here too. Putting it on <html> instead (an ancestor
+       of body, which can't see body's custom properties) was silently
+       falling back to the browser's default serif for every bit of
+       text that didn't have a more specific font override. */
+    font-family: var(--font-nunito), system-ui, sans-serif;
+    background-color: var(--board-bg);
+    background-image: radial-gradient(1100px 560px at 50% -12%, var(--bg-glow-1), transparent 60%),
+      radial-gradient(900px 560px at 100% 112%, var(--bg-glow-2), transparent 65%),
+      radial-gradient(circle, var(--bg-dot) 1px, transparent 1.6px);
+    background-size:
+      auto,
+      auto,
+      48px 48px;
+  }
+}
+
+.font-display-script {
+  font-family: var(--font-mountains), var(--font-lilita), cursive;
+}
+.font-display-block {
+  font-family: var(--font-lilita), Impact, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* ===================== Game animation keyframes ===================== */
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-overlay-in {
+  animation: overlay-in 0.18s ease-out;
+}
+
+/* Clue image + question arriving together after a (rare) image wait.
+   Applied to a display:contents wrapper, so it animates each child. */
+@keyframes content-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-content-in > * {
+  animation: content-in 0.2s ease-out;
+}
+
+@keyframes score-flash {
+  0% {
+    transform: scale(1);
+    color: var(--gold);
+    text-shadow: none;
+  }
+  35% {
+    transform: scale(1.4);
+    color: var(--flash-ink);
+    text-shadow: 0 0 16px rgba(243, 193, 74, 0.85);
+  }
+  100% {
+    transform: scale(1);
+    color: var(--gold);
+    text-shadow: none;
+  }
+}
+.animate-score-flash {
+  animation: score-flash 0.5s ease;
+}
+
+@keyframes winner-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px var(--gold) inset,
+      0 0 16px rgba(243, 193, 74, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px var(--gold) inset,
+      0 0 32px rgba(243, 193, 74, 0.55);
+  }
+}
+.animate-winner-glow {
+  animation: winner-glow 2.2s ease-in-out infinite;
+}
+
+/* Final-screen headline swap ("Final standings" → "And the winner is…"
+   → "X wins!") and the Play again button arriving. */
+@keyframes headline-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-headline-in {
+  animation: headline-in 0.35s ease-out;
+}
+
+@keyframes egg-fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes egg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes idle-snow-fall {
+  from {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateY(calc(100% + 40px));
+    opacity: 0.35;
+  }
+}
+
+@keyframes burst-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes burst-fall {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx) * 0.3), calc(-50% + var(--dy))) scale(0.9) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* ===================== Colour themes =====================
+   Picked from the palette menu in the top bar (src/lib/theme.ts).
+   Pine Night is :root above. The two light themes are meant for
+   projecting onto a pale surface: projectors can't show black, so dark
+   pages wash out to grey, while dark text on a light page stays sharp. */
+
+/* Snow Day — warm parchment page (mid-tone, so it doesn't glare when
+   projected), deep pine tiles, dark ink. */
+html[data-theme="snow"] {
+  --tile-header-end: var(--tile-bg-deep);
+  --board-bg: #d9cba9;
+  --board-bg-2: #e6dabd;
+  --tile-bg: #145232;
+  --tile-bg-hover: #1b6a40;
+  --tile-bg-deep: #0a3520;
+  --tile-done: #c9b994;
+  --tile-done-border: #b7a57d;
+  --tile-ink: #ffd34d;
+  --tile-text: #fffaf0;
+  --gold: #7f4803;
+  --gold-soft: #9a5a08;
+  --ink: #15241b;
+  --ink-soft: #283c30;
+  --muted-ink: #4f5f54;
+  --line: #bba982;
+  --cranberry: #9c1820;
+  --cranberry-soft: #9c1820;
+  --ok: #11682f;
+  --raised: #d0c09b;
+  --raised-hover: #c5b38a;
+  --flash-ink: #15241b;
+  --bg-glow-1: rgba(160, 110, 10, 0.14);
+  --bg-glow-2: rgba(156, 24, 32, 0.1);
+  --bg-dot: rgba(21, 36, 27, 0.12);
+  --topbar-fade: rgba(217, 203, 169, 0.94);
+  --primary-foreground: #f3ead6;
+  --sidebar-primary-foreground: #f3ead6;
+}
+
+/* Candy Cane — dusty rose page, bold red tiles, green accents.
+   The highest-contrast option. */
+html[data-theme="candy"] {
+  --tile-header-end: var(--tile-bg-deep);
+  --board-bg: #e6d3d5;
+  --board-bg-2: #f0e2e3;
+  --tile-bg: #b00d28;
+  --tile-bg-hover: #c81834;
+  --tile-bg-deep: #76081b;
+  --tile-done: #d8bfc2;
+  --tile-done-border: #c7a8ac;
+  --tile-ink: #ffffff;
+  --tile-text: #ffffff;
+  --gold: #0a5f2d;
+  --gold-soft: #0f7a3b;
+  --ink: #1b1b1f;
+  --ink-soft: #33333c;
+  --muted-ink: #5a5a63;
+  --line: #d0b2b6;
+  --cranberry: #a50d26;
+  --cranberry-soft: #a50d26;
+  --ok: #0a5f2d;
+  --raised: #e2c2c7;
+  --raised-hover: #d9aeb5;
+  --flash-ink: #a50d26;
+  --bg-glow-1: rgba(176, 13, 40, 0.08);
+  --bg-glow-2: rgba(10, 95, 45, 0.08);
+  --bg-dot: rgba(176, 13, 40, 0.14);
+  --topbar-fade: rgba(230, 211, 213, 0.95);
+  --primary-foreground: #ffffff;
+  --sidebar-primary-foreground: #ffffff;
+}
+
+/* Grinch mode — brief whole-page palette flip triggered by naming a
+   team "Grinch". Overrides the same tokens other components already
+   read, so it cascades automatically. */
+html.grinch-mode {
+  --board-bg: #0c1a0e;
+  --board-bg-2: #163c1c;
+  --tile-bg: #1f5c28;
+  --tile-bg-hover: #2a7533;
+  --gold: #e0443c;
+  --gold-soft: #ff6b5e;
+  --tile-bg-deep: #081a10;
+  --tile-header-end: var(--board-bg-2);
+  --tile-ink: #e0443c;
+  --tile-text: #fbf4e4;
+  --ink: #fbf4e4;
+  --ink-soft: #cfe3d1;
+  --muted-ink: #71977c;
+  --line: #234d33;
+  --raised: #1f5c28;
+  --raised-hover: #2a7533;
+  --flash-ink: #fff;
+  --bg-glow-1: rgba(224, 68, 60, 0.13);
+  --bg-glow-2: rgba(31, 92, 40, 0.3);
+  --bg-dot: rgba(255, 255, 255, 0.4);
+  --topbar-fade: rgba(12, 26, 14, 0.85);
+  --primary-foreground: #1a1200;
+  --background: var(--board-bg);
+  --card: var(--board-bg-2);
+  --popover: var(--board-bg-2);
+  --primary: var(--gold);
+  --secondary: var(--raised);
+  --muted: var(--board-bg-2);
+  --accent: var(--raised-hover);
+  --ring: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-overlay-in,
+  .animate-content-in > *,
+  .animate-score-flash,
+  .animate-winner-glow,
+  .animate-headline-in {
+    animation: none;
+  }
+}
